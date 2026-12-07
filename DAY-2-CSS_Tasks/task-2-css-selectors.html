@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Information</title>
+
+    <style>
+
+        /* 1. Universal Selector */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* 2. Element Selector */
+        p {
+            color: #444444;
+            margin-bottom: 10px;
+        }
+
+        /* 3. ID Selector */
+        #main-heading {
+            color: darkblue;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* 4. Class Selector */
+        .course-box {
+            background-color: #eaf4ff;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 8px;
+        }
+
+        /* 5. Grouping Selector */
+        h1, p {
+            font-family: Arial, sans-serif;
+        }
+
+        /* 6. Descendant Selector */
+        div p {
+            line-height: 1.6;
+        }
+
+        /* 7. Child Selector */
+        div > p {
+            color: darkslateblue;
+        }
+
+        /* 8. Adjacent Sibling Selector */
+        h2 + p {
+            font-weight: bold;
+            color: darkgreen;
+        }
+
+        /* 9. General Sibling Selector */
+        h2 ~ p {
+            letter-spacing: 0.5px;
+        }
+
+        /* 10. Attribute Selector */
+        input[type="text"] {
+            border: 2px solid steelblue;
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        /* 11. Pseudo-class Selectors */
+
+        /* Hover */
+        button:hover {
+            background-color: darkblue;
+            color: white;
+            cursor: pointer;
+        }
+
+        a:hover {
+            color: red;
+        }
+
+        /* Focus */
+        input:focus {
+            outline: 2px solid orange;
+            background-color: #fffbea;
+        }
+
+        /* First Child */
+        li:first-child {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Last Child */
+        li:last-child {
+            color: crimson;
+            font-weight: bold;
+        }
+
+        /* Nth Child */
+        li:nth-child(2) {
+            background-color: #fff2cc;
+        }
+
+        /* 12. Pseudo-elements */
+
+        /* First Letter */
+        .description::first-letter {
+            font-size: 30px;
+            color: red;
+            font-weight: bold;
+        }
+
+        /* First Line */
+        .description::first-line {
+            color: darkblue;
+        }
+
+        /* Before */
+        h1::before {
+            content: "📘 ";
+        }
+
+        /* After */
+        h1::after {
+            content: " - Learn and Grow";
+            font-size: 16px;
+            color: gray;
+        }
+
+        /* Additional Page Styling */
+        body {
+            background-color: #f4f6f9;
+            padding: 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: #005580;
+            margin-bottom: 12px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            padding: 8px;
+        }
+
+        input[type="email"],
+        input[type="tel"] {
+            border: 1px solid gray;
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        button {
+            background-color: steelblue;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+        }
+
+        a {
+            color: blue;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #dce6f1;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Course Heading -->
+    <h1 id="main-heading">Course Information</h1>
+
+    <!-- Course Description -->
+    <section>
+        <h2>About Our Courses</h2>
+
+        <p class="description">
+            Our courses help students develop technical knowledge
+            and practical programming skills. Students can learn
+            different technologies and improve their career opportunities.
+        </p>
+    </section>
+
+    <!-- Course List -->
+    <section>
+        <h2>Available Courses</h2>
+
+        <div class="course-box">
+
+            <p>Explore our popular courses:</p>
+
+            <ul>
+                <li>Full Stack Web Development</li>
+                <li>Python Programming</li>
+                <li>Java Programming</li>
+                <li>Machine Learning</li>
+                <li>Data Science</li>
+            </ul>
+
+        </div>
+    </section>
+
+    <!-- Student Details -->
+    <section>
+        <h2>Student Details</h2>
+
+        <div class="course-box">
+            <p>Name: Sravya Kalavathi Gandham</p>
+            <p>Department: Computer Science and Engineering</p>
+            <p>Year: Final Year</p>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section>
+        <h2>Course Registration</h2>
+
+        <form>
+
+            <label>Student Name:</label>
+            <input type="text" placeholder="Enter your name">
+
+            <label>Email Address:</label>
+            <input type="email" placeholder="Enter your email">
+
+            <label>Phone Number:</label>
+            <input type="tel" placeholder="Enter your phone number">
+
+            <label>Select Course:</label>
+            <input type="text" placeholder="Enter your preferred course">
+
+            <button type="submit">Register Now</button>
+
+        </form>
+    </section>
+
+    <!-- Useful Links -->
+    <section>
+        <h2>Useful Links</h2>
+
+        <p>
+            Visit
+            <a href="https://www.w3schools.com">
+                W3Schools
+            </a>
+            to learn more about web development.
+        </p>
+
+        <p>
+            Visit
+            <a href="https://developer.mozilla.org">
+                MDN Web Docs
+            </a>
+            for HTML and CSS tutorials.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Course Information Page</p>
+    </footer>
+
+</body>
+</html>
