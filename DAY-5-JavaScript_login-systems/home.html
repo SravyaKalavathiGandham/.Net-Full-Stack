@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+
+<style>
+/* General Page Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 20px;
+}
+
+/* Main Card */
+.card {
+    width: 100%;
+    max-width: 450px;
+    background-color: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Main Heading */
+h1 {
+    text-align: center;
+    color: #333366;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+/* Secondary Heading */
+h2 {
+    color: #444477;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Form Labels */
+label {
+    display: block;
+    color: #444;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Input Fields */
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #cccccc;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* Input Focus */
+input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.4);
+}
+
+/* Remove extra form line breaks */
+form br {
+    display: none;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Button Hover */
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Paragraphs */
+p {
+    color: #555;
+    text-align: center;
+    margin-top: 18px;
+    line-height: 1.5;
+}
+
+/* Links */
+a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+/* Success and Error Messages */
+#message {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Home Page Welcome */
+#welcomeMessage {
+    color: #667eea;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+/* Home Page Paragraphs */
+.card > p {
+    margin-bottom: 15px;
+}
+
+/* Logout Button */
+#logoutButton {
+    margin-top: 20px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .card {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+    <main class="card">
+    <h1>Student Home Page</h1>
+
+    <h2 id="welcomeMessage"></h2>
+
+    <p>Welcome to your Student Dashboard!</p>
+
+    <p>You have successfully logged in.</p>
+
+    <button id="logoutButton">Logout</button>
+    </main>
+    <script>
+
+        // Retrieve login session from Local Storage
+        const loggedInUser = localStorage.getItem("loggedInUser");
+
+        // Check whether user is logged in
+        if (!loggedInUser) {
+
+            console.log("Access denied: Please login first.");
+
+            // Redirect to Login Page
+            window.location.href = "login.html";
+
+        } else {
+
+            // Convert JSON string into JavaScript object
+            const user = JSON.parse(loggedInUser);
+
+            // Display welcome message
+            document.getElementById("welcomeMessage").textContent =
+                "Welcome, " + user.fullName + "!";
+
+            // Display user details in Console (no password)
+            console.log("Logged-in User Details:");
+            console.log("Name:", user.fullName);
+            console.log("Email:", user.email);
+
+        }
+
+        // Logout functionality
+        document.getElementById("logoutButton").addEventListener("click", function() {
+
+            // Remove login session
+            localStorage.removeItem("loggedInUser");
+
+            // Console output
+            console.log("User logged out successfully.");
+
+            // Redirect to Login Page
+            window.location.href = "login.html";
+
+        });
+
+    </script>
+
+</body>
+</html>
