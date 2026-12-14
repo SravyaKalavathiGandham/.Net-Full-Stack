@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Management Dashboard</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>UserHub</h2>
+            
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#usersSection" class="nav-link">Users</a>
+                <a href="#analyticsSection" class="nav-link">Analytics</a>
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content" id="dashboard">
+
+            <!-- Header -->
+            <header class="header">
+
+                <div>
+                    <h1>User Management</h1>
+                    <p>Manage and monitor user information</p>
+                </div>
+
+                <button id="refreshBtn">↻ Refresh</button>
+
+            </header>
+
+
+            <!-- Statistics Section -->
+            <section class="statistics">
+
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <p id="totalUsers">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Male Users</h3>
+                    <p id="maleUsers">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Female Users</h3>
+                    <p id="femaleUsers">0</p>
+                </div>
+
+            </section>
+
+            <!-- Search and Users Section -->
+            <section class="controls" id="usersSection">
+            
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by first name or last name..."
+                >
+
+                <!-- Gender Filter -->
+                <select id="genderFilter">
+
+                    <option value="all">All Genders</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+
+                </select>
+
+
+                <!-- Age Filter -->
+                <select id="ageFilter">
+
+                    <option value="all">All Ages</option>
+                    <option value="above">Above 30</option>
+                    <option value="below">Below 30</option>
+
+                </select>
+
+
+                <!-- Department Filter -->
+                <select id="departmentFilter">
+
+                    <option value="all">All Departments</option>
+
+                </select>
+
+
+                <!-- Sorting -->
+                <select id="sortFilter">
+
+                    <option value="default">Default Sorting</option>
+                    <option value="name-asc">First Name (A-Z)</option>
+                    <option value="name-desc">First Name (Z-A)</option>
+                    <option value="age-asc">Age (Ascending)</option>
+                    <option value="age-desc">Age (Descending)</option>
+
+                </select>
+
+            </section>
+
+
+            <!-- User Cards Container -->
+            <section id="usersContainer" class="users-container">
+
+                <p>Loading users...</p>
+
+
+            </section>
+
+
+            <!-- Pagination -->
+            <section class="pagination">
+
+                <button id="prevBtn" disabled>Previous</button>
+
+                <span id="pageNumber">Page 1</span>
+
+                <button id="nextBtn">Next</button>
+
+            </section>
+
+
+            <!-- Department Statistics -->
+            <section class="department-statistics" id = "analyticsSection">
+
+                <h2>Department-wise User Count</h2>
+
+                <div id="departmentStats"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- User Details Modal -->
+    <div id="userModal" class="modal">
+
+        <div class="modal-content">
+
+            <button id="closeModal" class="close-btn">&times;</button>
+
+            <div id="modalBody"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- External JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
