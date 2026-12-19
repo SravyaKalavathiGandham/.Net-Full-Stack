@@ -1,0 +1,84 @@
+.students-page {
+  padding: 40px 6%;
+  min-height: 75vh;
+  background: #f8fafc;
+}
+
+.page-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-heading h1 {
+  font-size: 34px;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.page-heading p {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.filter-section {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.filter-section h3 {
+  color: #334155;
+  margin-bottom: 18px;
+}
+
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-btn {
+  padding: 10px 24px;
+  background: #e0e7ff;
+  color: #1d4ed8;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.filter-btn:hover {
+  background: #2563eb;
+  color: white;
+}
+
+.result-heading {
+  text-align: center;
+  margin: 35px 0 25px;
+  color: #1e293b;
+}
+
+.students-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.no-students {
+  text-align: center;
+  grid-column: 1 / -1;
+  padding: 40px;
+  color: #64748b;
+}
+
+@media (max-width: 900px) {
+  .students-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .students-container {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,87 @@
+<!-- <p>student-details works!</p> -->
+<div class="details-container">
+
+  @if (student) {
+
+    <div class="details-card">
+
+      <div class="profile-section">
+
+        <img [src]="student.image" [alt]="student.name">
+
+        <h1>{{ student.name }}</h1>
+
+        <p class="department">
+          {{ student.department }} Department
+        </p>
+
+      </div>
+
+      <div class="details-info">
+
+        <h2>Student Information</h2>
+
+        <p>
+          <strong>Student ID:</strong>
+          {{ student.id }}
+        </p>
+
+        <p>
+          <strong>Roll Number:</strong>
+          {{ student.rollNumber }}
+        </p>
+
+        <p>
+          <strong>Department:</strong>
+          {{ student.department }}
+        </p>
+
+        <p>
+          <strong>Academic Year:</strong>
+          {{ student.year }}
+        </p>
+
+        <p>
+          <strong>Email:</strong>
+          {{ student.email }}
+        </p>
+
+        <p>
+          <strong>Phone:</strong>
+          {{ student.phone }}
+        </p>
+
+        <p>
+          <strong>Address:</strong>
+          {{ student.address }}
+        </p>
+
+        <h3>About Student</h3>
+
+        <p>{{ student.description }}</p>
+
+        <a routerLink="/students" class="back-btn">
+          Back to Students
+        </a>
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <div class="not-found">
+
+      <h2>Student Not Found!</h2>
+
+      <p>The requested student information is unavailable.</p>
+
+      <a routerLink="/students" class="back-btn">
+        Back to Students
+      </a>
+
+    </div>
+
+  }
+
+</div>

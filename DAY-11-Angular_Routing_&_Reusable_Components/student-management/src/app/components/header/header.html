@@ -1,0 +1,28 @@
+<!-- <p>header works!</p> -->
+<header class="header">
+
+  <div class="logo">
+    <h2>🎓 Student Management</h2>
+  </div>
+
+  <nav class="navbar">
+
+    <a routerLink="/home"
+       routerLinkActive="active">
+       Home
+    </a>
+
+    <a routerLink="/about"
+       routerLinkActive="active">
+       About
+    </a>
+
+    <a routerLink="/students"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+       Students
+    </a>
+
+  </nav>
+
+</header>

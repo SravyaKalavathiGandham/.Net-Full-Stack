@@ -1,0 +1,77 @@
+.details-container {
+  min-height: 75vh;
+  padding: 50px 20px;
+  background: #f8fafc;
+}
+
+.details-card {
+  max-width: 750px;
+  margin: auto;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.profile-section {
+  text-align: center;
+  background: #dbeafe;
+  padding: 35px;
+}
+
+.profile-section img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid white;
+}
+
+.profile-section h1 {
+  color: #1e3a8a;
+  margin: 15px 0 8px;
+}
+
+.department {
+  color: #475569;
+  font-weight: bold;
+}
+
+.details-info {
+  padding: 30px 40px;
+}
+
+.details-info h2 {
+  color: #1e3a8a;
+  margin-bottom: 20px;
+}
+
+.details-info p {
+  color: #475569;
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+.details-info h3 {
+  color: #1d4ed8;
+  margin-top: 25px;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.back-btn:hover {
+  background: #1e40af;
+}
+
+.not-found {
+  text-align: center;
+  padding: 60px 20px;
+}

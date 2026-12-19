@@ -1,0 +1,86 @@
+<!-- <p>students works!</p> -->
+<div class="students-page">
+
+  <div class="page-heading">
+
+    <h1>Our Students</h1>
+
+    <p>
+      Explore our talented students from different departments.
+    </p>
+
+  </div>
+
+
+  <!-- Department Filter Section -->
+
+  <div class="filter-section">
+
+    <h3>Filter By Department</h3>
+
+    <div class="filter-buttons">
+
+      <a routerLink="/students"
+         class="filter-btn">
+        All Students
+      </a>
+
+      <a routerLink="/students"
+         [queryParams]="{ department: 'CSE' }"
+         class="filter-btn">
+        CSE
+      </a>
+
+      <a routerLink="/students"
+         [queryParams]="{ department: 'ECE' }"
+         class="filter-btn">
+        ECE
+      </a>
+
+      <a routerLink="/students"
+         [queryParams]="{ department: 'IT' }"
+         class="filter-btn">
+        IT
+      </a>
+
+    </div>
+
+  </div>
+
+
+  <!-- Student Count -->
+
+  <h2 class="result-heading">
+
+    @if (selectedDepartment) {
+      {{ selectedDepartment }} Department Students
+    } @else {
+      All Department Students
+    }
+
+    ({{ filteredStudents.length }})
+
+  </h2>
+
+
+  <!-- Reusable Student Cards -->
+
+  <div class="students-container">
+
+    @for (student of filteredStudents; track student.id) {
+
+      <app-student-card [student]="student">
+      </app-student-card>
+
+    } @empty {
+
+      <div class="no-students">
+        <h3>No Students Found!</h3>
+        <p>There are no students in this department.</p>
+      </div>
+
+    }
+
+  </div>
+
+</div>

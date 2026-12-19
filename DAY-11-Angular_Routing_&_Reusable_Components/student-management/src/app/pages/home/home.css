@@ -1,0 +1,79 @@
+.home-container {
+  min-height: 75vh;
+  background: #f8fafc;
+  padding-bottom: 40px;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #dbeafe, #eff6ff);
+}
+
+.hero h1 {
+  color: #1e3a8a;
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #475569;
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.explore-btn {
+  display: inline-block;
+  padding: 13px 28px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.explore-btn:hover {
+  background: #1e40af;
+}
+
+.features {
+  padding: 45px 6%;
+  text-align: center;
+}
+
+.features h2 {
+  color: #1e293b;
+  margin-bottom: 30px;
+}
+
+.feature-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.feature-card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.feature-card h3 {
+  color: #1d4ed8;
+  margin-bottom: 15px;
+}
+
+.feature-card p {
+  color: #64748b;
+}
+
+@media (max-width: 700px) {
+  .feature-container {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
