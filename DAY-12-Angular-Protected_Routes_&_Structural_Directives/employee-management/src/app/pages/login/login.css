@@ -1,0 +1,12 @@
+.card {
+  border: none;
+  border-radius: 15px;
+}
+
+.form-control {
+  padding: 11px;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+}

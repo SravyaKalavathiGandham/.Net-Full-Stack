@@ -1,0 +1,84 @@
+<div class="container-fluid p-4">
+
+  <!-- Welcome Section -->
+  <div class="mb-4">
+
+    <h2 class="fw-bold text-primary">
+      Welcome, {{ adminName }}!
+    </h2>
+
+    <p class="text-muted">
+      Manage employees and monitor your organization.
+    </p>
+
+  </div>
+
+  <!-- Dashboard Statistics -->
+  <div class="row mb-4">
+
+    <div class="col-md-4">
+
+      <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+          <h6 class="text-muted">
+            Total Employees
+          </h6>
+
+          <h2 class="fw-bold text-primary">
+            {{ employees.length }}
+          </h2>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+      <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+          <h6 class="text-muted">
+            Dashboard
+          </h6>
+
+          <h4 class="text-success">
+            Admin Panel
+          </h4>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+      <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+          <h6 class="text-muted">
+            Account Status
+          </h6>
+
+          <h4 class="text-success">
+            Active
+          </h4>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Employee List Component -->
+  <app-employee-list></app-employee-list>
+
+</div>

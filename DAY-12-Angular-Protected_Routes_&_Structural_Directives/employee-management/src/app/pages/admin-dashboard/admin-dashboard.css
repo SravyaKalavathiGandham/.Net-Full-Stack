@@ -1,0 +1,11 @@
+.card {
+  border-radius: 12px;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+h2 {
+  margin-bottom: 8px;
+}

@@ -1,0 +1,177 @@
+<div class="container-fluid p-4">
+
+  <!-- Welcome Section -->
+  <div class="mb-4">
+
+    <h2 class="fw-bold text-primary">
+      Welcome, {{ employee?.name }}!
+    </h2>
+
+    <p class="text-muted">
+      Welcome to your Employee Dashboard.
+    </p>
+
+  </div>
+
+  <!-- Employee Profile -->
+  <div class="card shadow-sm border-0 mb-4"
+       *ngIf="employee as currentEmployee">
+
+    <div class="card-header bg-primary text-white p-3">
+
+      <h5 class="mb-0">
+        My Profile
+      </h5>
+
+    </div>
+
+    <div class="card-body">
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+
+          <strong>Employee ID:</strong>
+          <p>{{ currentEmployee.id }}</p>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+          <strong>Full Name:</strong>
+          <p>{{ currentEmployee.name }}</p>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+          <strong>Email:</strong>
+          <p>{{ currentEmployee.email }}</p>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+          <strong>Department:</strong>
+          <p>{{ currentEmployee.department }}</p>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+          <strong>Designation:</strong>
+          <p>{{ currentEmployee.designation }}</p>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+          <strong>Phone:</strong>
+          <p>{{ currentEmployee.phone }}</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Assigned Tasks -->
+  <div class="card shadow-sm border-0"
+       *ngIf="employee as currentEmployee">
+
+    <div class="card-header bg-primary text-white p-3">
+
+      <h5 class="mb-0">
+        My Assigned Tasks
+      </h5>
+
+    </div>
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+          <thead class="table-light">
+
+            <tr>
+              <th>Task ID</th>
+              <th>Task Title</th>
+              <th>Description</th>
+              <th>Status</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <!-- Display Tasks using *ngFor -->
+
+            <tr *ngFor="let task of currentEmployee.tasks">
+
+              <td>{{ task.id }}</td>
+
+              <td class="fw-semibold">
+                {{ task.title }}
+              </td>
+
+              <td>
+                {{ task.description }}
+              </td>
+
+              <!-- Display Task Status using ngSwitch -->
+
+              <td>
+
+                <span [ngSwitch]="task.status">
+
+                  <span
+                    *ngSwitchCase="'Pending'"
+                    class="badge bg-warning text-dark">
+                    Pending
+                  </span>
+
+                  <span
+                    *ngSwitchCase="'In Progress'"
+                    class="badge bg-info text-dark">
+                    In Progress
+                  </span>
+
+                  <span
+                    *ngSwitchCase="'Completed'"
+                    class="badge bg-success">
+                    Completed
+                  </span>
+
+                  <span *ngSwitchDefault class="badge bg-secondary">
+                    Unknown
+                  </span>
+
+                </span>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Profile Not Found -->
+  <div class="alert alert-warning"
+       *ngIf="!employee">
+
+    Employee profile not found.
+
+  </div>
+
+</div>
