@@ -1,0 +1,26 @@
+.footer-section {
+  background-color: #171717 !important;
+}
+
+.footer-link {
+  color: #adb5bd;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ffc107;
+  padding-left: 5px;
+}
+
+.footer-section h4 {
+  letter-spacing: 1px;
+}
+
+.footer-section p {
+  line-height: 1.7;
+}
+
+.footer-section hr {
+  opacity: 0.3;
+}

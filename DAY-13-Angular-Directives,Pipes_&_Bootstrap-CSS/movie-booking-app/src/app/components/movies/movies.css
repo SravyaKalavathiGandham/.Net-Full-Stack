@@ -1,0 +1,28 @@
+.movies-section {
+  background-color: #f8f9fa;
+  min-height: 500px;
+}
+
+.movies-section h2 {
+  color: #212529;
+}
+
+.filter-section {
+  border: none;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.form-select {
+  padding: 11px;
+  border-radius: 8px;
+}
+
+.form-select:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.movies-section .badge {
+  padding: 8px 12px;
+}
