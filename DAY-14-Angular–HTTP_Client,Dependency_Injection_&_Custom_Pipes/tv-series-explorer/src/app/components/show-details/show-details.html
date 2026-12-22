@@ -1,0 +1,80 @@
+<div class="container py-4">
+  <a routerLink="/shows" class="btn btn-outline-secondary btn-sm mb-3">
+    &larr; Back to TV Shows
+  </a>
+
+  @if (isLoading) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  }
+
+  @if (!isLoading && errorMessage) {
+    <div class="alert alert-danger">{{ errorMessage }}</div>
+  }
+
+  @if (!isLoading && show) {
+    <div class="card shadow-sm">
+      <div class="row g-0">
+        <div class="col-md-4">
+          <img
+            [src]="show.image?.original || show.image?.medium || placeholderImg"
+            [alt]="show.name"
+            class="img-fluid rounded-start w-100 h-100"
+            style="object-fit: cover; max-height: 550px;"
+          />
+        </div>
+        <div class="col-md-8">
+          <div class="card-body p-4">
+            <h2 class="card-title fw-bold mb-2">{{ show.name }}</h2>
+
+            <div class="mb-3 d-flex flex-wrap gap-2">
+              <span class="badge bg-warning text-dark">
+                {{ show.rating.average ?? 'N/A' }} - {{ show.rating.average | ratingStatus }}
+              </span>
+              <span class="badge bg-info text-dark">
+                {{ show.status | showStatus }}
+              </span>
+            </div>
+
+            <p class="card-text text-muted mb-4">
+              {{ show.summary | shortDescription:500 }}
+            </p>
+
+            <ul class="list-group list-group-flush mb-4">
+              <li class="list-group-item px-0">
+                <strong>Language:</strong> {{ show.language || 'N/A' }}
+              </li>
+              <li class="list-group-item px-0">
+                <strong>Genres:</strong> {{ show.genres | genreFormat }}
+              </li>
+              <li class="list-group-item px-0">
+                <strong>Runtime:</strong> {{ (show.runtime ?? show.averageRuntime) | runtimeFormat }}
+              </li>
+              <li class="list-group-item px-0">
+                <strong>Premiered Date:</strong>
+                {{ show.premiered ? (show.premiered | date:'mediumDate') : 'N/A' }}
+              </li>
+              <li class="list-group-item px-0">
+                <strong>Official Website:</strong>
+                @if (show.officialSite) {
+                  <a [href]="show.officialSite" target="_blank" rel="noopener noreferrer">
+                    {{ show.officialSite }}
+                  </a>
+                } @else {
+                  <span>N/A</span>
+                }
+              </li>
+            </ul>
+
+            <a [routerLink]="['/shows', show.id, 'episodes']" class="btn btn-primary btn-lg">
+              View Episodes
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
