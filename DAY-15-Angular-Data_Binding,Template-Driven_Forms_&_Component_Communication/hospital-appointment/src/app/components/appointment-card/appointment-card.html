@@ -1,0 +1,38 @@
+<div class="card shadow-sm h-100 border-start border-4"
+     [ngClass]="appointment.status === 'Confirmed' ? 'border-success' : 'border-danger'">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+      <div>
+        <small class="text-muted">ID: #{{ appointment.id }}</small>
+        <h5 class="card-title mb-0">{{ appointment.patientName }}</h5>
+      </div>
+      <span
+        class="badge"
+        [ngClass]="appointment.status === 'Confirmed' ? 'bg-success' : 'bg-danger'"
+      >
+        {{ appointment.status }}
+      </span>
+    </div>
+
+    <p class="card-text small text-muted mb-2">
+      {{ appointment.age }} yrs • {{ appointment.gender }}
+    </p>
+
+    <ul class="list-unstyled small mb-3">
+      <li><strong>Department:</strong> {{ appointment.department }}</li>
+      <li><strong>Doctor:</strong> {{ appointment.doctorName }}</li>
+      <li><strong>Date:</strong> {{ appointment.date }}</li>
+      <li><strong>Time:</strong> {{ appointment.time }}</li>
+    </ul>
+
+    <button
+      type="button"
+      class="btn btn-sm btn-outline-danger w-100"
+      [disabled]="appointment.status === 'Cancelled'"
+      (click)="onCancel()"
+    >
+      {{ appointment.status === 'Cancelled' ? 'Already Cancelled' : 'Cancel Appointment' }}
+    </button>
+  </div>
+</div>
+

@@ -1,0 +1,44 @@
+<div class="container py-5">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-6">
+      <span class="badge bg-info text-dark mb-2">{{ hospital.tagline }}</span>
+      <h1 class="display-5 fw-bold text-primary mb-3">{{ hospital.name }}</h1>
+      <p class="lead text-muted mb-4">{{ hospital.description }}</p>
+
+      <div class="d-flex flex-wrap gap-3 mb-4">
+        <a routerLink="/appointments" class="btn btn-primary btn-lg px-4">
+          Book Appointment
+        </a>
+      </div>
+
+      <div class="row g-3 text-center">
+        <div class="col-4">
+          <div class="card border-0 bg-light p-3">
+            <h4 class="fw-bold text-primary mb-0">5</h4>
+            <small class="text-muted">Departments</small>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card border-0 bg-light p-3">
+            <h4 class="fw-bold text-primary mb-0">15+</h4>
+            <small class="text-muted">Specialists</small>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card border-0 bg-light p-3">
+            <h4 class="fw-bold text-primary mb-0">24/7</h4>
+            <small class="text-muted">Care Support</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <img
+        [src]="hospital.imageUrl"
+        [alt]="hospital.name"
+        class="img-fluid rounded-4 shadow"
+      />
+    </div>
+  </div>
+</div>
