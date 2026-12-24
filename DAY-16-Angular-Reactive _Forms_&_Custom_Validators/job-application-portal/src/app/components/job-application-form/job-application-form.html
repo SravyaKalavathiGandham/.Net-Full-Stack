@@ -1,0 +1,410 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h2 class="text-primary mb-0">Job Application Form</h2>
+  <div class="btn-group btn-group-sm" role="group">
+    <button type="button" class="btn btn-outline-secondary" (click)="loadSampleData()">
+      Load Sample (setValue)
+    </button>
+    <button type="button" class="btn btn-outline-secondary" (click)="patchPersonalInfo()">
+      Update City/Phone (patchValue)
+    </button>
+    <button type="button" class="btn btn-outline-secondary" (click)="showRawValue()">
+      Inspect getRawValue()
+    </button>
+    <button type="button" class="btn btn-outline-danger" (click)="resetForm()">
+      Reset Form
+    </button>
+  </div>
+</div>
+
+<!-- Success Alert -->
+<div *ngIf="submittedSuccess" class="alert alert-success alert-dismissible fade show" role="alert">
+  <strong><i class="bi bi-check-circle-fill me-2"></i>Application Submitted Successfully!</strong>
+  Your Reference ID is <span class="badge bg-success">{{ submittedAppId }}</span>.
+  <button type="button" class="btn btn-sm btn-success ms-3" (click)="goToApplications()">
+    View Applications
+  </button>
+  <button type="button" class="btn-close" (click)="submittedSuccess = false"></button>
+</div>
+
+<form [formGroup]="applicationForm" (ngSubmit)="onSubmit()" novalidate>
+
+  <!-- Section A: Personal Information -->
+  <div class="card shadow-sm mb-4" formGroupName="personalInformation">
+    <div class="card-header bg-primary text-white fw-semibold">Section A: Personal Information</div>
+    <div class="card-body row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Full Name *</label>
+        <input type="text" class="form-control" formControlName="fullName"
+          [class.is-invalid]="isInvalid('personalInformation.fullName')"
+          [class.is-valid]="isValid('personalInformation.fullName')" />
+        <div class="invalid-feedback">
+          <span *ngIf="personalInfo.get('fullName')?.hasError('required')">Full name is required.</span>
+          <span *ngIf="personalInfo.get('fullName')?.hasError('minlength')">Minimum 3 characters required.</span>
+          <span *ngIf="personalInfo.get('fullName')?.hasError('invalidName')">
+            {{ personalInfo.get('fullName')?.getError('invalidName') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Email *</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input type="email" class="form-control" formControlName="email"
+            [class.is-invalid]="isInvalid('personalInformation.email')"
+            [class.is-valid]="isValid('personalInformation.email')" />
+          <div class="invalid-feedback">
+            <span *ngIf="personalInfo.get('email')?.hasError('required')">Email is required.</span>
+            <span *ngIf="personalInfo.get('email')?.hasError('email')">Enter a valid email address.</span>
+            <span *ngIf="personalInfo.get('email')?.hasError('invalidEmailDomain')">
+              {{ personalInfo.get('email')?.getError('invalidEmailDomain') }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Phone Number *</label>
+        <div class="input-group">
+          <span class="input-group-text">+91</span>
+          <input type="text" class="form-control" formControlName="phoneNumber" maxlength="10"
+            [class.is-invalid]="isInvalid('personalInformation.phoneNumber')"
+            [class.is-valid]="isValid('personalInformation.phoneNumber')" />
+          <div class="invalid-feedback">Phone number must be exactly 10 digits.</div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Date of Birth *</label>
+        <input type="date" class="form-control" formControlName="dateOfBirth"
+          [class.is-invalid]="isInvalid('personalInformation.dateOfBirth')"
+          [class.is-valid]="isValid('personalInformation.dateOfBirth')" />
+        <div class="invalid-feedback">
+          <span *ngIf="personalInfo.get('dateOfBirth')?.hasError('required')">Date of birth is required.</span>
+          <span *ngIf="personalInfo.get('dateOfBirth')?.hasError('futureDate')">Future dates are not allowed.</span>
+          <span *ngIf="personalInfo.get('dateOfBirth')?.hasError('minimumAge')">
+            {{ personalInfo.get('dateOfBirth')?.getError('minimumAge') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label d-block">Gender *</label>
+        <div class="form-check form-check-inline" *ngFor="let g of ['Male', 'Female', 'Other']">
+          <input class="form-check-input" type="radio" formControlName="gender" [value]="g" [id]="'gender-' + g" />
+          <label class="form-check-label" [for]="'gender-' + g">{{ g }}</label>
+        </div>
+        <div class="text-danger small mt-1" *ngIf="isInvalid('personalInformation.gender')">
+          Gender selection is required.
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Address *</label>
+        <textarea class="form-control" rows="2" formControlName="address"
+          [class.is-invalid]="isInvalid('personalInformation.address')"
+          [class.is-valid]="isValid('personalInformation.address')"></textarea>
+        <div class="invalid-feedback">Address is required (minimum 10 characters).</div>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">City *</label>
+        <input type="text" class="form-control" formControlName="city"
+          [class.is-invalid]="isInvalid('personalInformation.city')"
+          [class.is-valid]="isValid('personalInformation.city')" />
+        <div class="invalid-feedback">City is required.</div>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">PIN Code *</label>
+        <input type="text" class="form-control" formControlName="pinCode" maxlength="6"
+          [class.is-invalid]="isInvalid('personalInformation.pinCode')"
+          [class.is-valid]="isValid('personalInformation.pinCode')" />
+        <div class="invalid-feedback">PIN code must be exactly 6 digits.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section B: Educational Information -->
+  <div class="card shadow-sm mb-4" formGroupName="educationalInformation">
+    <div class="card-header bg-primary text-white fw-semibold">Section B: Educational Information</div>
+    <div class="card-body row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Qualification *</label>
+        <select class="form-select" formControlName="qualification"
+          [class.is-invalid]="isInvalid('educationalInformation.qualification')"
+          [class.is-valid]="isValid('educationalInformation.qualification')">
+          <option value="">Select Qualification</option>
+          <option *ngFor="let q of qualifications" [value]="q">{{ q }}</option>
+        </select>
+        <div class="invalid-feedback">Qualification is required.</div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Specialization *</label>
+        <input type="text" class="form-control" formControlName="specialization"
+          [class.is-invalid]="isInvalid('educationalInformation.specialization')"
+          [class.is-valid]="isValid('educationalInformation.specialization')" />
+        <div class="invalid-feedback">Specialization is required.</div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">College Name *</label>
+        <input type="text" class="form-control" formControlName="collegeName"
+          [class.is-invalid]="isInvalid('educationalInformation.collegeName')"
+          [class.is-valid]="isValid('educationalInformation.collegeName')" />
+        <div class="invalid-feedback">College name is required.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Graduation Year *</label>
+        <input type="number" class="form-control" formControlName="graduationYear"
+          [class.is-invalid]="isInvalid('educationalInformation.graduationYear')"
+          [class.is-valid]="isValid('educationalInformation.graduationYear')" />
+        <div class="invalid-feedback">Enter a valid year (cannot be greater than {{ currentYear }}).</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Percentage (%) *</label>
+        <input type="number" class="form-control" formControlName="percentage" step="0.1"
+          [class.is-invalid]="isInvalid('educationalInformation.percentage')"
+          [class.is-valid]="isValid('educationalInformation.percentage')" />
+        <div class="invalid-feedback">Percentage must be between 0 and 100.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section C: Professional Information -->
+  <div class="card shadow-sm mb-4" formGroupName="professionalInformation">
+    <div class="card-header bg-primary text-white fw-semibold">Section C: Professional Information</div>
+    <div class="card-body row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Job Role *</label>
+        <select class="form-select" formControlName="jobRole"
+          [class.is-invalid]="isInvalid('professionalInformation.jobRole')"
+          [class.is-valid]="isValid('professionalInformation.jobRole')">
+          <option value="">Select Job Role</option>
+          <option *ngFor="let role of jobRoles" [value]="role">{{ role }}</option>
+        </select>
+        <div class="invalid-feedback">Job role is required.</div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label d-block">Experience Type *</label>
+        <div class="form-check form-check-inline mt-2">
+          <input class="form-check-input" type="radio" formControlName="experienceType" value="Fresher" id="expFresher" />
+          <label class="form-check-label" for="expFresher">Fresher</label>
+        </div>
+        <div class="form-check form-check-inline mt-2">
+          <input class="form-check-input" type="radio" formControlName="experienceType" value="Experienced" id="expExp" />
+          <label class="form-check-label" for="expExp">Experienced</label>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Expected Salary (Rs.) *</label>
+        <div class="input-group">
+          <span class="input-group-text">₹</span>
+          <input type="number" class="form-control" formControlName="expectedSalary"
+            [class.is-invalid]="isInvalid('professionalInformation.expectedSalary')"
+            [class.is-valid]="isValid('professionalInformation.expectedSalary')" />
+          <div class="invalid-feedback">Minimum expected salary is Rs. 15,000.</div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Preferred Location *</label>
+        <input type="text" class="form-control" formControlName="preferredLocation"
+          [class.is-invalid]="isInvalid('professionalInformation.preferredLocation')"
+          [class.is-valid]="isValid('professionalInformation.preferredLocation')" />
+        <div class="invalid-feedback">Preferred location is required.</div>
+      </div>
+
+      <!-- Conditional Experienced Fields -->
+      <ng-container *ngIf="isExperienced">
+        <div class="col-md-3">
+          <label class="form-label">Years of Experience *</label>
+          <input type="number" class="form-control" formControlName="yearsOfExperience"
+            [class.is-invalid]="isInvalid('professionalInformation.yearsOfExperience')"
+            [class.is-valid]="isValid('professionalInformation.yearsOfExperience')" />
+          <div class="invalid-feedback">Must be greater than 0.</div>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Notice Period *</label>
+          <input type="text" class="form-control" placeholder="e.g., 30 days" formControlName="noticePeriod"
+            [class.is-invalid]="isInvalid('professionalInformation.noticePeriod')"
+            [class.is-valid]="isValid('professionalInformation.noticePeriod')" />
+          <div class="invalid-feedback">Notice period is required.</div>
+        </div>
+
+        <div class="col-md-12">
+          <label class="form-label">Previous Company *</label>
+          <input type="text" class="form-control" formControlName="previousCompany"
+            [class.is-invalid]="isInvalid('professionalInformation.previousCompany')"
+            [class.is-valid]="isValid('professionalInformation.previousCompany')" />
+          <div class="invalid-feedback">Previous company is required.</div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- Task 4: Dynamic Technical Skills FormArray -->
+  <div class="card shadow-sm mb-4" formArrayName="skills">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <span class="fw-semibold">Technical Skills ({{ skills.length }}/10)</span>
+      <button type="button" class="btn btn-light btn-sm" (click)="addSkill()" [disabled]="skills.length >= 10">
+        <i class="bi bi-plus-circle me-1"></i>Add Skill
+      </button>
+    </div>
+    <div class="card-body">
+      <div *ngIf="skills.hasError('duplicateSkill')" class="alert alert-danger py-2">
+        {{ skills.getError('duplicateSkill') }}
+      </div>
+      <div class="row g-2 align-items-start mb-2" *ngFor="let skill of skills.controls; let i = index" [formGroupName]="i">
+        <div class="col-md-5">
+          <input type="text" class="form-control" placeholder="Skill Name (e.g. Angular)" formControlName="skillName"
+            [class.is-invalid]="skill.get('skillName')?.invalid && (skill.get('skillName')?.touched || skill.get('skillName')?.dirty)" />
+          <div class="invalid-feedback">Skill name is required.</div>
+        </div>
+        <div class="col-md-5">
+          <select class="form-select" formControlName="proficiencyLevel">
+            <option *ngFor="let lvl of proficiencyLevels" [value]="lvl">{{ lvl }}</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button type="button" class="btn btn-outline-danger w-100" (click)="removeSkill(i)" [disabled]="skills.length === 1">
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 4: Dynamic Project Details FormArray -->
+  <div class="card shadow-sm mb-4" formArrayName="projects">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <span class="fw-semibold">Project Details</span>
+      <button type="button" class="btn btn-light btn-sm" (click)="addProject()">
+        <i class="bi bi-plus-circle me-1"></i>Add Project
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="border rounded p-3 mb-3" *ngFor="let proj of projects.controls; let i = index" [formGroupName]="i">
+        <div class="d-flex justify-content-between mb-2">
+          <span class="badge bg-secondary">Project #{{ i + 1 }}</span>
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="removeProject(i)">Remove Project</button>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Project Title *</label>
+            <input type="text" class="form-control" formControlName="projectTitle"
+              [class.is-invalid]="proj.get('projectTitle')?.invalid && (proj.get('projectTitle')?.touched || proj.get('projectTitle')?.dirty)" />
+            <div class="invalid-feedback">Project title is required.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Technologies Used *</label>
+            <input type="text" class="form-control" formControlName="technologiesUsed"
+              [class.is-invalid]="proj.get('technologiesUsed')?.invalid && (proj.get('technologiesUsed')?.touched || proj.get('technologiesUsed')?.dirty)" />
+            <div class="invalid-feedback">Technologies used are required.</div>
+          </div>
+          <div class="col-md-12">
+            <label class="form-label">Project Description * (min 20 chars)</label>
+            <textarea class="form-control" rows="2" formControlName="projectDescription"
+              [class.is-invalid]="proj.get('projectDescription')?.invalid && (proj.get('projectDescription')?.touched || proj.get('projectDescription')?.dirty)"></textarea>
+            <div class="invalid-feedback">Description must be at least 20 characters long.</div>
+          </div>
+          <div class="col-md-12">
+            <label class="form-label">GitHub Repository URL (Optional)</label>
+            <input type="url" class="form-control" placeholder="https://github.com/username/repo" formControlName="githubUrl"
+              [class.is-invalid]="proj.get('githubUrl')?.invalid && (proj.get('githubUrl')?.touched || proj.get('githubUrl')?.dirty)" />
+            <div class="invalid-feedback">Please enter a valid GitHub repository URL.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section D: Account Information -->
+  <div class="card shadow-sm mb-4" formGroupName="accountInformation">
+    <div class="card-header bg-primary text-white fw-semibold">Section D: Account Information</div>
+    <div class="card-body row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Username *</label>
+        <input type="text" class="form-control" formControlName="username"
+          [class.is-invalid]="isInvalid('accountInformation.username')"
+          [class.is-valid]="isValid('accountInformation.username')" />
+        <div class="invalid-feedback">
+          <span *ngIf="accountInfo.get('username')?.hasError('required')">Username is required.</span>
+          <span *ngIf="accountInfo.get('username')?.hasError('minlength')">Minimum 5 characters required.</span>
+          <span *ngIf="accountInfo.get('username')?.hasError('invalidUsername')">
+            {{ accountInfo.get('username')?.getError('invalidUsername') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Password *</label>
+        <input type="password" class="form-control" formControlName="password"
+          [class.is-invalid]="isInvalid('accountInformation.password')"
+          [class.is-valid]="isValid('accountInformation.password')" />
+        <div class="invalid-feedback d-block" *ngIf="isInvalid('accountInformation.password')">
+          <div *ngIf="accountInfo.get('password')?.hasError('required')">Password is required.</div>
+          <ng-container *ngIf="accountInfo.get('password')?.getError('passwordStrength') as ps">
+            <div *ngIf="ps.minLength">• Minimum 6 characters required.</div>
+            <div *ngIf="ps.missingUppercase">• At least one uppercase letter required.</div>
+            <div *ngIf="ps.missingLowercase">• At least one lowercase letter required.</div>
+            <div *ngIf="ps.missingNumber">• At least one number required.</div>
+            <div *ngIf="ps.missingSpecialChar">• At least one special character required.</div>
+            <div *ngIf="ps.hasWhitespace">• No whitespace allowed.</div>
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Confirm Password *</label>
+        <input type="password" class="form-control" formControlName="confirmPassword"
+          [class.is-invalid]="isInvalid('accountInformation.confirmPassword') || (accountInfo.hasError('passwordMismatch') && accountInfo.get('confirmPassword')?.touched)"
+          [class.is-valid]="isValid('accountInformation.confirmPassword') && !accountInfo.hasError('passwordMismatch')" />
+        <div class="invalid-feedback" *ngIf="accountInfo.get('confirmPassword')?.hasError('required')">
+          Confirm password is required.
+        </div>
+        <div class="text-danger small mt-1" *ngIf="accountInfo.hasError('passwordMismatch') && accountInfo.get('confirmPassword')?.touched">
+          {{ accountInfo.getError('passwordMismatch') }}
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" formControlName="termsAccepted" id="terms"
+            [class.is-invalid]="isInvalid('accountInformation.termsAccepted')" />
+          <label class="form-check-label" for="terms">I accept the Terms and Conditions *</label>
+          <div class="invalid-feedback">You must accept the terms and conditions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-4">
+    <button type="submit" class="btn btn-primary btn-lg px-5" [disabled]="applicationForm.invalid">
+      <i class="bi bi-send-check me-2"></i>Submit Application
+    </button>
+  </div>
+</form>
+
+<!-- Form State Properties Debug Panel (Task 6) -->
+<div class="card bg-light border-0 shadow-sm mt-4">
+  <div class="card-body">
+    <h6 class="fw-bold mb-2">Form Status Properties (Task 6)</h6>
+    <div class="d-flex flex-wrap gap-2 mb-2">
+      <span class="badge" [ngClass]="applicationForm.valid ? 'bg-success' : 'bg-danger'">Valid: {{ applicationForm.valid }}</span>
+      <span class="badge" [ngClass]="applicationForm.invalid ? 'bg-warning text-dark' : 'bg-secondary'">Invalid: {{ applicationForm.invalid }}</span>
+      <span class="badge bg-info text-dark">Touched: {{ applicationForm.touched }}</span>
+      <span class="badge bg-secondary">Untouched: {{ applicationForm.untouched }}</span>
+      <span class="badge bg-primary">Dirty: {{ applicationForm.dirty }}</span>
+      <span class="badge bg-dark">Pristine: {{ applicationForm.pristine }}</span>
+    </div>
+    <pre *ngIf="rawValuePreview" class="bg-white p-2 border rounded small mb-0">{{ rawValuePreview | json }}</pre>
+  </div>
+</div>

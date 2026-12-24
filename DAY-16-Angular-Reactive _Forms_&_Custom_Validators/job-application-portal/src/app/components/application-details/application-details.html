@@ -1,0 +1,71 @@
+<div class="mb-3">
+  <a routerLink="/applications" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>Back to Applications
+  </a>
+</div>
+
+<div *ngIf="!application" class="alert alert-warning">Application not found.</div>
+
+<div *ngIf="application" class="card shadow-sm">
+  <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">{{ application.personalInformation.fullName | titlecase }}</h4>
+    <span class="badge bg-light text-primary">{{ application.id }}</span>
+  </div>
+  <div class="card-body">
+    <p class="text-muted small">Submitted on: {{ application.submittedAt | date:'medium' }}</p>
+
+    <h5 class="text-primary border-bottom pb-1">Personal Information</h5>
+    <div class="row mb-3">
+      <div class="col-md-4"><strong>Email:</strong> {{ application.personalInformation.email }}</div>
+      <div class="col-md-4"><strong>Phone:</strong> {{ application.personalInformation.phoneNumber }}</div>
+      <div class="col-md-4"><strong>DOB:</strong> {{ application.personalInformation.dateOfBirth | date:'mediumDate' }}</div>
+      <div class="col-md-4"><strong>Gender:</strong> {{ application.personalInformation.gender }}</div>
+      <div class="col-md-4"><strong>City:</strong> {{ application.personalInformation.city }}</div>
+      <div class="col-md-4"><strong>PIN Code:</strong> {{ application.personalInformation.pinCode }}</div>
+      <div class="col-12 mt-1"><strong>Address:</strong> {{ application.personalInformation.address }}</div>
+    </div>
+
+    <h5 class="text-primary border-bottom pb-1">Educational Information</h5>
+    <div class="row mb-3">
+      <div class="col-md-4"><strong>Qualification:</strong> {{ application.educationalInformation.qualification | uppercase }}</div>
+      <div class="col-md-4"><strong>Specialization:</strong> {{ application.educationalInformation.specialization }}</div>
+      <div class="col-md-4"><strong>College:</strong> {{ application.educationalInformation.collegeName }}</div>
+      <div class="col-md-4"><strong>Graduation Year:</strong> {{ application.educationalInformation.graduationYear }}</div>
+      <div class="col-md-4"><strong>Percentage:</strong> {{ application.educationalInformation.percentage }}%</div>
+    </div>
+
+    <h5 class="text-primary border-bottom pb-1">Professional Information</h5>
+    <div class="row mb-3">
+      <div class="col-md-4"><strong>Job Role:</strong> {{ application.professionalInformation.jobRole }}</div>
+      <div class="col-md-4"><strong>Experience Type:</strong> {{ application.professionalInformation.experienceType }}</div>
+      <div class="col-md-4"><strong>Expected Salary:</strong> {{ application.professionalInformation.expectedSalary | salaryFormat }}</div>
+      <div class="col-md-4"><strong>Preferred Location:</strong> {{ application.professionalInformation.preferredLocation }}</div>
+      <ng-container *ngIf="application.professionalInformation.experienceType === 'Experienced'">
+        <div class="col-md-4"><strong>Years of Experience:</strong> {{ application.professionalInformation.yearsOfExperience }}</div>
+        <div class="col-md-4"><strong>Previous Company:</strong> {{ application.professionalInformation.previousCompany }}</div>
+        <div class="col-md-4"><strong>Notice Period:</strong> {{ application.professionalInformation.noticePeriod }}</div>
+      </ng-container>
+    </div>
+
+    <h5 class="text-primary border-bottom pb-1">Technical Skills</h5>
+    <div class="mb-3">
+      <span class="badge bg-secondary me-2 mb-1 p-2" *ngFor="let skill of application.skills">
+        {{ skill.skillName }} ({{ skill.proficiencyLevel }})
+      </span>
+    </div>
+
+    <h5 class="text-primary border-bottom pb-1">Projects</h5>
+    <div class="list-group">
+      <div class="list-group-item" *ngFor="let p of application.projects">
+        <div class="d-flex justify-content-between">
+          <h6 class="mb-1 fw-bold">{{ p.projectTitle }}</h6>
+          <small class="text-muted">{{ p.technologiesUsed }}</small>
+        </div>
+        <p class="mb-1">{{ p.projectDescription }}</p>
+        <a *ngIf="p.githubUrl" [href]="p.githubUrl" target="_blank" class="small">
+          <i class="bi bi-github me-1"></i>{{ p.githubUrl }}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
