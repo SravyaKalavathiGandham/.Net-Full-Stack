@@ -1,0 +1,15 @@
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.exe
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.deps.json
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.runtimeconfig.json
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.dll
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.pdb
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.GeneratedMSBuildEditorConfig.editorconfig
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.AssemblyInfoInputs.cache
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.AssemblyInfo.cs
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.csproj.CoreCompileInputs.cache
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.sourcelink.json
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.dll
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\obj\Debug\net10.0\refint\CourierManagementSystem.dll
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.pdb
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.genruntimeconfig.cache
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\CourierManagementSystem\obj\Debug\net10.0\ref\CourierManagementSystem.dll

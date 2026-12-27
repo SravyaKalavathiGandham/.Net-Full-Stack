@@ -1,0 +1,15 @@
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.exe
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.deps.json
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.runtimeconfig.json
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.dll
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.pdb
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.GeneratedMSBuildEditorConfig.editorconfig
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.AssemblyInfoInputs.cache
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.AssemblyInfo.cs
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.csproj.CoreCompileInputs.cache
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.sourcelink.json
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.dll
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\obj\Debug\net10.0\refint\HttpResponseHandler.dll
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.pdb
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.genruntimeconfig.cache
+D:\.Net-Full-Stack\DAY-19-1_C#_Inheritance,Interfaces,Modern-Types_&_Exception-Handling\HttpResponseHandler\obj\Debug\net10.0\ref\HttpResponseHandler.dll
